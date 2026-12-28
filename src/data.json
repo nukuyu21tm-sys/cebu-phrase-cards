@@ -1,0 +1,1854 @@
+{
+"talk": [
+{
+"id": "food",
+"name": "식당",
+"rows": [
+[
+"자리 있나요?",
+"Do you have an available table?",
+"Naa ba'y bakante nga lamesa?",
+"나아 바이 바칸테 응아 라메사?"
+],
+[
+"두 명 자리 부탁합니다",
+"A table for two, please.",
+"Lamesa para sa duha, palihug.",
+"라메사 파라 사 두하, 팔리후그."
+],
+[
+"메뉴판 볼 수 있어요?",
+"May I see the menu, please?",
+"Pwede ko makita ang menu?",
+"푸웨데 코 마키타 앙 메뉴?"
+],
+[
+"추천 메뉴가 뭐예요?",
+"What do you recommend?",
+"Unsa ang imong ikarekomendar?",
+"운사 앙 이몽 이카레코멘다르?"
+],
+[
+"이거 주세요",
+"This one, please.",
+"Kani, palihug.",
+"카니, 팔리후그."
+],
+[
+"덜 맵게 해주세요",
+"Not too spicy, please.",
+"Kanang dili halang, palihug.",
+"카낭 디리 하랑, 팔리후그."
+],
+[
+"얼음은 빼주세요",
+"No ice, please.",
+"Walay yelo, palihug.",
+"왈라이 예로, 팔리후그."
+],
+[
+"물 좀 주세요",
+"Water, please.",
+"Tubig, palihug.",
+"투비그, 팔리후그."
+],
+[
+"밥 하나 더 주세요",
+"One more rice, please.",
+"Dugang kan-on, palihug.",
+"두강 칸온, 팔리후그."
+],
+[
+"이거 하나 더 주세요",
+"One more of this, please.",
+"Usa pa ani, palihug.",
+"우사 파 아니, 팔리후그."
+],
+[
+"정말 맛있어요!",
+"It's very delicious!",
+"Lami kaayo!",
+"라미 카아요!"
+],
+[
+"계산서 주세요",
+"The bill, please.",
+"Ang bayranan, palihug.",
+"앙 바이란안, 팔리후그."
+],
+[
+"카드로 계산할 수 있어요?",
+"Can I pay by card?",
+"Pwede ba ko magbayad gamit ang card?",
+"푸웨데 바 코 막바야드 가밋 앙 카드?"
+],
+[
+"현금으로 낼게요",
+"I'll pay in cash.",
+"Magbayad ko'g cash.",
+"막바야드 코그 캐시."
+],
+[
+"포장해 주세요",
+"Please wrap this to go.",
+"Palihug ko'g putos ani.",
+"팔리후그 코그 푸토스 아니."
+],
+[
+"잘 먹었습니다, 감사합니다!",
+"Thank you, the food was great!",
+"Salamat, lami kaayo ang pagkaon!",
+"살라맛, 라미 카아요 앙 파그카온!"
+]
+]
+},
+{
+"id": "shop",
+"name": "쇼핑",
+"rows": [
+[
+"~을 찾고 있어요",
+"I'm looking for ...",
+"Nangita ko og ...",
+"낭기타 코 오그 ..."
+],
+[
+"이거 얼마예요?",
+"How much is this?",
+"Tagpila ni?",
+"타그필라 니?"
+],
+[
+"너무 비싸요",
+"It's too expensive.",
+"Mahal ra kaayo.",
+"마할 라 카아요."
+],
+[
+"깎아 주세요",
+"Can you give me a discount?",
+"Pwede hangyo?",
+"푸웨데 항요?"
+],
+[
+"더 큰 사이즈 있어요?",
+"Do you have a bigger size?",
+"Naa mo'y mas dako?",
+"나아 모이 마스 다코?"
+],
+[
+"더 작은 사이즈 있어요?",
+"Do you have a smaller size?",
+"Naa mo'y mas gamay?",
+"나아 모이 마스 가마이?"
+],
+[
+"다른 색상 있어요?",
+"Do you have another color?",
+"Naa mo'y laing kolor?",
+"나아 모이 라잉 코롤?"
+],
+[
+"입어봐도 돼요?",
+"Can I try this on?",
+"Pwede nako ni sulayan?",
+"푸웨데 나코 니 수라얀?"
+],
+[
+"탈의실이 어디예요?",
+"Where is the fitting room?",
+"Asa ang fitting room?",
+"아사 앙 피팅룸?"
+],
+[
+"계산은 어디서 해요?",
+"Where do I pay?",
+"Asa ni bayran?",
+"아사 니 바이란?"
+],
+[
+"카드 돼요?",
+"Do you accept card?",
+"Pwede ba ang card?",
+"푸웨데 바 앙 카드?"
+],
+[
+"영수증 주세요",
+"Receipt, please.",
+"Resibo, palihug.",
+"레시보, 팔리후그."
+],
+[
+"봉투(가방) 주세요",
+"Can I have a bag, please?",
+"Palihug ko'g bag.",
+"팔리후그 코그 백."
+],
+[
+"교환하고 싶어요",
+"I'd like to exchange this.",
+"Gusto ko ni ilisan.",
+"구스토 코 니 일리산."
+],
+[
+"환불 받고 싶어요",
+"I'd like a refund.",
+"Gusto ko ma-refund ni.",
+"구스토 코 마리펀드 니."
+],
+[
+"이거 살게요",
+"I'll take this.",
+"Kuhaon nako ni.",
+"쿠하온 나코 니."
+]
+]
+},
+{
+"id": "daily",
+"name": "일상",
+"rows": [
+[
+"좋은 아침! / 좋은 오후! / 좋은 저녁!",
+"Good morning! / Good afternoon! / Good evening!",
+"Maayong buntag! / Maayong hapon! / Maayong gabii!",
+"마아용 분타그! / 마아용 하폰! / 마아용 가비이!"
+],
+[
+"어떻게 지내세요?",
+"How are you?",
+"Kumusta ka?",
+"쿠무스타 카?"
+],
+[
+"잘 지내요, 고마워요.",
+"I'm fine, thank you.",
+"Maayo man, salamat.",
+"마아요 만, 살라맛."
+],
+[
+"감사합니다 / 천만에요",
+"Thank you. / You're welcome.",
+"Salamat. / Walay sapayan.",
+"살라맛. / 왈라이 사파얀."
+],
+[
+"죄송합니다 · 실례합니다",
+"I'm sorry. / Excuse me.",
+"Pasayloa ko.",
+"파사이로아 코."
+],
+[
+"괜찮아요",
+"It's okay.",
+"Okay ra.",
+"오케이 라."
+],
+[
+"네 / 아니요",
+"Yes. / No.",
+"Oo. / Dili.",
+"오-오. / 디리."
+],
+[
+"이해하지 못했어요",
+"I don't understand.",
+"Wala ko kasabot.",
+"왈라 코 카사봇."
+],
+[
+"천천히 말해 주세요",
+"Please speak slowly.",
+"Hinay-hinay lang, palihug.",
+"히나이-히나이 랑, 팔리후그."
+],
+[
+"화장실이 어디예요?",
+"Where is the restroom?",
+"Asa ang CR?",
+"아사 앙 씨알?"
+],
+[
+"길을 잃었어요. 여기가 어디예요?",
+"I'm lost. Where is this?",
+"Nawala ko. Asa ni nga lugar?",
+"나왈라 코. 아사 니 응아 루가르?"
+],
+[
+"사진 좀 찍어 주세요",
+"Could you take a photo for us, please?",
+"Palihug kuhai mi og litrato.",
+"팔리후그 쿠하이 미 오그 리트라토."
+],
+[
+"택시(그랩)를 불러 주세요",
+"Please call a taxi / book a Grab.",
+"Palihug pagtawag og taxi. / Palihug pag-book og Grab.",
+"팔리후그 파그타와그 오그 택시. / 팔리후그 파그북 오그 그랩."
+],
+[
+"여기서 세워 주세요",
+"Please stop here.",
+"Hunong dinhi, palihug. (Lugar lang.)",
+"후농 딘히, 팔리후그. (루가르 랑.)"
+],
+[
+"거스름돈 주세요",
+"Please give me my change.",
+"Palihug ko og sukli.",
+"팔리후그 코 오그 숙리."
+],
+[
+"오늘 정말 더워요. / 비가 와요.",
+"It's really hot today. / It's raining.",
+"Init kaayo karong adlawa. / Nag-ulan.",
+"이닛 카아요 카롱 아들라와. / 나그우란."
+],
+[
+"도와주세요! 경찰을 불러 주세요",
+"Help me, please! Please call the police.",
+"Tabangi ko, palihug! Palihug pagtawag og pulis.",
+"타방기 코, 팔리후그! 팔리후그 파그타와그 오그 풀리스."
+],
+[
+"숫자 1~10",
+"Numbers 1–10",
+"usa, duha, tulo, upat, lima, unom, pito, walo, siyam, napulo",
+"우사, 두하, 툴로, 우팟, 리마, 우놈, 피토, 와로, 시얌, 나풀로"
+]
+]
+},
+{
+"id": "air",
+"name": "공항",
+"rows": [
+[
+"여권과 탑승권입니다",
+"Here are my passport and boarding pass.",
+"Ania ang akong pasaporte ug boarding pass.",
+"아니아 앙 아콩 파사포르테 우그 보딩 패스."
+],
+[
+"짐을 부치고 싶어요",
+"I'd like to check in my luggage.",
+"Gusto ko i-check-in ang akong bagahe.",
+"구스토 코 이체크인 앙 아콩 바가헤."
+],
+[
+"초과 수하물 요금이 얼마예요?",
+"How much is the excess baggage fee?",
+"Tagpila ang bayad sa excess baggage?",
+"타그필라 앙 바야드 사 엑세스 배기지?"
+],
+[
+"이거 기내에 가지고 탈 수 있어요?",
+"Can I bring this on board?",
+"Pwede ba ni dad-on sa eroplano?",
+"푸웨데 바 니 다드온 사 에로플라노?"
+],
+[
+"관광하러 왔어요",
+"I'm here for tourism.",
+"Nagbakasyon ko dinhi.",
+"나그바카숀 코 디니."
+],
+[
+"10일 동안 머물 거예요",
+"I'll stay for 10 days.",
+"Napulo ka adlaw ko dinhi.",
+"나풀로 카 아들라우 코 디니."
+],
+[
+"이 호텔에 머물 거예요",
+"I'll stay at this hotel.",
+"Mag-stay ko ni nga hotel.",
+"막스테이 코 니 응아 호텔."
+],
+[
+"달러를 페소로 바꾸고 싶어요",
+"I'd like to exchange dollars for pesos.",
+"Gusto ko magpa-change og dollar sa peso.",
+"구스토 코 막파체인지 오그 달러 사 페소."
+],
+[
+"환전소가 어디예요?",
+"Where is the money changer?",
+"Asa ang money changer?",
+"아사 앙 머니 체인저?"
+],
+[
+"유심(또는 eSIM) 카드를 살 수 있어요?",
+"Can I buy a SIM card or eSIM here?",
+"Pwede ko makapalit og SIM card dinhi? / Naa mo'y eSIM?",
+"푸웨데 코 마카팔릿 오그 심 카드 디니? / 나아 모이 이심?"
+],
+[
+"픽업 장소가 어디예요?",
+"Where is the pickup point?",
+"Asa ang pickup point?",
+"아사 앙 픽업 포인트?"
+],
+[
+"택시 승차장이 어디예요?",
+"Where is the taxi stand?",
+"Asa ang sakayanan og taksi?",
+"아사 앙 사카얀 오그 택시?"
+],
+[
+"게이트가 어디예요?",
+"Where is the gate?",
+"Asa ang gate?",
+"아사 앙 게이트?"
+],
+[
+"비행기가 지연됐어요? 몇 시에 탑승해요?",
+"Is the flight delayed? What time is boarding?",
+"Delayed ba ang flight? Unsa orasa ang boarding?",
+"딜레이드 바 앙 플라이트? 운사 오라사 앙 보딩?"
+],
+[
+"세관에 신고할 게 없어요",
+"I have nothing to declare.",
+"Wala ko'y ideklara.",
+"왈라 코이 이데클라라."
+],
+[
+"이거 꺼내야 해요? (보안검색)",
+"Do I need to take this out?",
+"Kinahanglan ba nako kuhaon ni?",
+"키나항란 바 나코 쿠하온 니?"
+]
+]
+}
+],
+"word": [
+{
+"id": "basic",
+"name": "인사·기본",
+"rows": [
+[
+"네",
+"Yes",
+"Oo",
+"오-오"
+],
+[
+"아니요",
+"No",
+"Dili",
+"디리"
+],
+[
+"감사합니다",
+"Thank you",
+"Salamat",
+"살라맛"
+],
+[
+"정말 감사합니다",
+"Thank you very much",
+"Daghang salamat",
+"다항 살라맛"
+],
+[
+"천만에요",
+"You're welcome",
+"Walay sapayan",
+"왈라이 사파얀"
+],
+[
+"죄송합니다 · 실례합니다",
+"Sorry · Excuse me",
+"Pasayloa ko",
+"파사이로아 코"
+],
+[
+"괜찮아요",
+"It's okay",
+"Okay ra",
+"오케이 라"
+],
+[
+"좋은 아침",
+"Good morning",
+"Maayong buntag",
+"마아용 분타그"
+],
+[
+"좋은 오후",
+"Good afternoon",
+"Maayong hapon",
+"마아용 하폰"
+],
+[
+"좋은 저녁",
+"Good evening",
+"Maayong gabii",
+"마아용 가비이"
+],
+[
+"어떻게 지내세요?",
+"How are you?",
+"Kumusta ka?",
+"쿠무스타 카?"
+],
+[
+"잘 지내요",
+"I'm fine",
+"Maayo man",
+"마아요 만"
+],
+[
+"실례합니다 (지나갈 때)",
+"Excuse me (passing through)",
+"Tabi",
+"타비"
+],
+[
+"부탁합니다",
+"Please",
+"Palihug",
+"팔리후그"
+],
+[
+"잠시만요",
+"Just a moment",
+"Kadiyot lang",
+"카디욧 랑"
+],
+[
+"몸조심해요 · 잘 있어요",
+"Take care",
+"Amping",
+"암핑"
+],
+[
+"나 · 저",
+"I · me",
+"Ako",
+"아코"
+],
+[
+"당신 (단수)",
+"You",
+"Ikaw",
+"이카우"
+],
+[
+"한국 사람",
+"Korean",
+"Taga-Korea",
+"타가 코레아"
+],
+[
+"이름",
+"Name",
+"Ngalan",
+"응알란"
+],
+[
+"도와주세요",
+"Help me",
+"Tabangi ko",
+"타방기 코"
+],
+[
+"알겠습니다 · 좋아요",
+"Okay · Sure",
+"Sige",
+"시게"
+],
+[
+"모르겠어요",
+"I don't know",
+"Wala ko kabalo",
+"왈라 코 카발로"
+]
+]
+},
+{
+"id": "num",
+"name": "숫자·돈",
+"rows": [
+[
+"0",
+"zero",
+"sero",
+"세로"
+],
+[
+"1",
+"one",
+"usa",
+"우사"
+],
+[
+"2",
+"two",
+"duha",
+"두하"
+],
+[
+"3",
+"three",
+"tulo",
+"툴로"
+],
+[
+"4",
+"four",
+"upat",
+"우팟"
+],
+[
+"5",
+"five",
+"lima",
+"리마"
+],
+[
+"6",
+"six",
+"unom",
+"우놈"
+],
+[
+"7",
+"seven",
+"pito",
+"피토"
+],
+[
+"8",
+"eight",
+"walo",
+"와로"
+],
+[
+"9",
+"nine",
+"siyam",
+"시얌"
+],
+[
+"10",
+"ten",
+"napulo",
+"나풀로"
+],
+[
+"11",
+"eleven",
+"napulo ug usa",
+"나풀로 우그 우사"
+],
+[
+"20",
+"twenty",
+"kawhaan (baynte)",
+"카우하안 (바인테)"
+],
+[
+"30",
+"thirty",
+"katloan (traynta)",
+"카틀로안 (트라인타)"
+],
+[
+"40",
+"forty",
+"kap-atan (kwarenta)",
+"카파탄 (쿠아렌타)"
+],
+[
+"50",
+"fifty",
+"kalim-an (singkwenta)",
+"카림안 (싱쿠엔타)"
+],
+[
+"100",
+"one hundred",
+"usa ka gatos",
+"우사 카 가토스"
+],
+[
+"1,000",
+"one thousand",
+"usa ka libo",
+"우사 카 리보"
+],
+[
+"10,000",
+"ten thousand",
+"napulo ka libo",
+"나풀로 카 리보"
+],
+[
+"페소",
+"peso (₱)",
+"piso",
+"피소"
+],
+[
+"돈",
+"money",
+"kwarta",
+"쿠와르타"
+],
+[
+"동전",
+"coins",
+"sinsilyo",
+"신실료"
+],
+[
+"거스름돈",
+"change",
+"sukli",
+"숙리"
+],
+[
+"할인",
+"discount",
+"diskwento",
+"디스쿠엔토"
+],
+[
+"영수증",
+"receipt",
+"resibo",
+"레시보"
+],
+[
+"비싸요",
+"expensive",
+"mahal",
+"마할"
+],
+[
+"싸요",
+"cheap",
+"barato",
+"바라토"
+],
+[
+"얼마예요?",
+"How much?",
+"Tagpila?",
+"타그필라?"
+],
+[
+"전부 얼마예요?",
+"How much in total?",
+"Pila tanan?",
+"필라 타난?"
+]
+]
+},
+{
+"id": "eat",
+"name": "음식·식당",
+"rows": [
+[
+"물",
+"water",
+"tubig",
+"투비그"
+],
+[
+"뜨거운 물",
+"hot water",
+"init nga tubig",
+"이닛 응아 투비그"
+],
+[
+"찬물",
+"cold water",
+"bugnaw nga tubig",
+"부그나우 응아 투비그"
+],
+[
+"얼음",
+"ice",
+"yelo",
+"예로"
+],
+[
+"밥 (지은 밥)",
+"cooked rice",
+"kan-on",
+"칸온"
+],
+[
+"쌀 (생쌀)",
+"uncooked rice",
+"bugas",
+"부가스"
+],
+[
+"음식",
+"food",
+"pagkaon",
+"파그카온"
+],
+[
+"주요리 · 반찬",
+"main dish",
+"sud-an",
+"수드안"
+],
+[
+"국",
+"soup",
+"sabaw",
+"사바우"
+],
+[
+"고기",
+"meat",
+"karne",
+"카르네"
+],
+[
+"소고기",
+"beef",
+"karneng baka",
+"카르넹 바카"
+],
+[
+"돼지고기",
+"pork",
+"karneng baboy",
+"카르넹 바보이"
+],
+[
+"닭고기",
+"chicken",
+"manok",
+"마노크"
+],
+[
+"생선",
+"fish",
+"isda",
+"이스다"
+],
+[
+"새우",
+"shrimp",
+"pasayan",
+"파사얀"
+],
+[
+"달걀",
+"egg",
+"itlog",
+"잇로그"
+],
+[
+"채소",
+"vegetables",
+"utanon",
+"우타논"
+],
+[
+"과일",
+"fruit",
+"prutas",
+"프루타스"
+],
+[
+"망고",
+"mango",
+"mangga",
+"망가"
+],
+[
+"바나나",
+"banana",
+"saging",
+"사깅"
+],
+[
+"빵",
+"bread",
+"pan",
+"판"
+],
+[
+"소금",
+"salt",
+"asin",
+"아신"
+],
+[
+"설탕",
+"sugar",
+"asukar",
+"아수카르"
+],
+[
+"후추",
+"pepper",
+"paminta",
+"파민타"
+],
+[
+"고추",
+"chili",
+"sili",
+"실리"
+],
+[
+"마늘",
+"garlic",
+"ahos",
+"아호스"
+],
+[
+"양파",
+"onion",
+"sibuyas",
+"시부야스"
+],
+[
+"커피",
+"coffee",
+"kape",
+"카페"
+],
+[
+"차",
+"tea",
+"tsa",
+"차"
+],
+[
+"맥주",
+"beer",
+"serbesa",
+"세르베사"
+],
+[
+"숟가락",
+"spoon",
+"kutsara",
+"쿠차라"
+],
+[
+"포크",
+"fork",
+"tinidor",
+"티니도르"
+],
+[
+"컵 · 유리잔",
+"glass",
+"baso",
+"바소"
+],
+[
+"접시",
+"plate",
+"plato",
+"플라토"
+],
+[
+"냅킨",
+"napkin",
+"serbilyeta",
+"세르빌예타"
+],
+[
+"아침 식사",
+"breakfast",
+"pamahaw",
+"파마하우"
+],
+[
+"점심 식사",
+"lunch",
+"paniudto",
+"파니욷토"
+],
+[
+"저녁 식사",
+"dinner",
+"panihapon",
+"파니하폰"
+],
+[
+"맛있다",
+"delicious",
+"lami",
+"라미"
+],
+[
+"달다",
+"sweet",
+"tam-is",
+"탐이스"
+],
+[
+"짜다",
+"salty",
+"parat",
+"파랏"
+],
+[
+"시다",
+"sour",
+"aslom",
+"아슬롬"
+],
+[
+"맵다",
+"spicy",
+"halang",
+"하랑"
+],
+[
+"뜨겁다",
+"hot (temperature)",
+"init",
+"이닛"
+],
+[
+"차갑다",
+"cold",
+"bugnaw",
+"부그나우"
+],
+[
+"신선하다",
+"fresh",
+"presko",
+"프레스코"
+],
+[
+"메뉴",
+"menu",
+"menu",
+"메뉴"
+],
+[
+"계산서",
+"bill",
+"bayranan",
+"바이란안"
+],
+[
+"계산하다",
+"to pay",
+"magbayad",
+"막바야드"
+]
+]
+},
+{
+"id": "item",
+"name": "쇼핑·물건",
+"rows": [
+[
+"가게",
+"store",
+"tindahan",
+"틴다한"
+],
+[
+"시장",
+"market",
+"merkado",
+"메르카도"
+],
+[
+"쇼핑몰",
+"shopping mall",
+"mall",
+"몰"
+],
+[
+"옷",
+"clothes",
+"sinina",
+"시니나"
+],
+[
+"티셔츠",
+"T-shirt",
+"kamiseta",
+"카미세타"
+],
+[
+"바지",
+"pants",
+"karsones",
+"카르소네스"
+],
+[
+"원피스 · 드레스",
+"dress",
+"bestida",
+"베스티다"
+],
+[
+"치마",
+"skirt",
+"saya",
+"사야"
+],
+[
+"신발",
+"shoes",
+"sapatos",
+"사파토스"
+],
+[
+"슬리퍼",
+"slippers",
+"tsinelas",
+"치넬라스"
+],
+[
+"모자",
+"hat",
+"kalo",
+"카로"
+],
+[
+"가방",
+"bag",
+"bag",
+"백"
+],
+[
+"지갑",
+"wallet",
+"pitaka",
+"피타카"
+],
+[
+"시계",
+"watch",
+"relo",
+"레로"
+],
+[
+"안경 · 선글라스",
+"glasses · sunglasses",
+"antipara",
+"안티파라"
+],
+[
+"우산",
+"umbrella",
+"payong",
+"파용"
+],
+[
+"수건",
+"towel",
+"tuwalya",
+"투왈야"
+],
+[
+"비누",
+"soap",
+"sabon",
+"사본"
+],
+[
+"칫솔",
+"toothbrush",
+"toothbrush",
+"투스브러시"
+],
+[
+"치약",
+"toothpaste",
+"toothpaste",
+"투스페이스트"
+],
+[
+"휴지",
+"tissue",
+"tissue",
+"티슈"
+],
+[
+"물병",
+"water bottle",
+"botelya sa tubig",
+"보텔야 사 투비그"
+],
+[
+"크기",
+"size",
+"gidak-on",
+"기닥온"
+],
+[
+"색",
+"color",
+"kolor",
+"코롤"
+],
+[
+"흰색",
+"white",
+"puti",
+"푸티"
+],
+[
+"검은색",
+"black",
+"itom",
+"이톰"
+],
+[
+"빨간색",
+"red",
+"pula",
+"풀라"
+],
+[
+"파란색",
+"blue",
+"asul",
+"아술"
+],
+[
+"노란색",
+"yellow",
+"dalag",
+"달라그"
+],
+[
+"초록색",
+"green",
+"berde",
+"베르데"
+],
+[
+"큰",
+"big",
+"dako",
+"다코"
+],
+[
+"작은",
+"small",
+"gamay",
+"가마이"
+],
+[
+"싼",
+"cheap",
+"barato",
+"바라토"
+],
+[
+"비싼",
+"expensive",
+"mahal",
+"마할"
+],
+[
+"이거 살게요",
+"I'll take this",
+"Kuhaon nako ni",
+"쿠하온 나코 니"
+],
+[
+"입어 보다",
+"to try on",
+"sulayan",
+"수라얀"
+],
+[
+"교환",
+"exchange",
+"ilis",
+"일리스"
+],
+[
+"환불",
+"refund",
+"refund",
+"리펀드"
+],
+[
+"현금",
+"cash",
+"cash",
+"캐시"
+],
+[
+"카드",
+"card",
+"card",
+"카드"
+]
+]
+},
+{
+"id": "road",
+"name": "길·교통",
+"rows": [
+[
+"길 · 도로",
+"road · way",
+"dalan",
+"달란"
+],
+[
+"어디",
+"where",
+"asa",
+"아사"
+],
+[
+"여기",
+"here",
+"dinhi",
+"딘히"
+],
+[
+"거기 (듣는 사람 근처)",
+"there (near you)",
+"diha",
+"디하"
+],
+[
+"저기 (먼 곳)",
+"over there",
+"didto",
+"디드토"
+],
+[
+"왼쪽",
+"left",
+"wala",
+"왈라"
+],
+[
+"오른쪽",
+"right",
+"tuo",
+"투오"
+],
+[
+"곧장",
+"straight ahead",
+"diretso",
+"디레초"
+],
+[
+"가까운",
+"near",
+"duol",
+"두올"
+],
+[
+"먼",
+"far",
+"layo",
+"라요"
+],
+[
+"택시",
+"taxi",
+"taksi",
+"택시"
+],
+[
+"버스",
+"bus",
+"bus",
+"버스"
+],
+[
+"지프니",
+"jeepney",
+"dyip",
+"지프"
+],
+[
+"배",
+"boat",
+"bangka",
+"방카"
+],
+[
+"공항",
+"airport",
+"airport",
+"에어포트"
+],
+[
+"항구 · 부두",
+"port · pier",
+"pantalan",
+"판타란"
+],
+[
+"호텔",
+"hotel",
+"hotel",
+"호텔"
+],
+[
+"병원",
+"hospital",
+"ospital",
+"오스피탈"
+],
+[
+"약국",
+"pharmacy · drugstore",
+"botika",
+"보티카"
+],
+[
+"은행",
+"bank",
+"bangko",
+"방코"
+],
+[
+"경찰",
+"police",
+"pulis",
+"풀리스"
+],
+[
+"화장실",
+"restroom",
+"CR",
+"씨알"
+],
+[
+"시내 중심가",
+"downtown",
+"centro",
+"센트로"
+],
+[
+"타는 곳 · 정류장",
+"place to get a ride · terminal",
+"sakayanan",
+"사카얀"
+],
+[
+"지도",
+"map",
+"mapa",
+"마파"
+],
+[
+"요금",
+"fare",
+"plete",
+"플레테"
+],
+[
+"여기서 내릴게요",
+"I'll get off here",
+"Dinhi lang ko",
+"딘히 랑 코"
+],
+[
+"여기서 세워 주세요",
+"Stop here, please",
+"Lugar lang",
+"루가르 랑"
+],
+[
+"오른쪽으로",
+"to the right",
+"sa tuo",
+"사 투오"
+],
+[
+"왼쪽으로",
+"to the left",
+"sa wala",
+"사 왈라"
+]
+]
+},
+{
+"id": "stay",
+"name": "공항·숙소",
+"rows": [
+[
+"여권",
+"passport",
+"pasaporte",
+"파사포르테"
+],
+[
+"항공권",
+"ticket",
+"tiket",
+"티켓"
+],
+[
+"탑승권",
+"boarding pass",
+"boarding pass",
+"보딩 패스"
+],
+[
+"비행기",
+"airplane",
+"eroplano",
+"에로플라노"
+],
+[
+"공항",
+"airport",
+"airport",
+"에어포트"
+],
+[
+"터미널",
+"terminal",
+"terminal",
+"터미널"
+],
+[
+"수하물",
+"luggage",
+"bagahe",
+"바가헤"
+],
+[
+"기내 반입 가방",
+"hand-carry",
+"hand-carry",
+"핸드캐리"
+],
+[
+"게이트",
+"gate",
+"gate",
+"게이트"
+],
+[
+"탑승",
+"boarding",
+"boarding",
+"보딩"
+],
+[
+"출발",
+"departure",
+"departura",
+"데파르투라"
+],
+[
+"도착",
+"arrival",
+"pag-abot",
+"파그아봇"
+],
+[
+"국제선",
+"international flight",
+"international",
+"인터내셔널"
+],
+[
+"국내선",
+"domestic flight",
+"domestic",
+"도메스틱"
+],
+[
+"입국심사",
+"immigration",
+"immigration",
+"이민그레이션"
+],
+[
+"세관",
+"customs",
+"customs",
+"커스텀스"
+],
+[
+"신고하다",
+"to declare",
+"deklarar",
+"데클라라르"
+],
+[
+"환전소",
+"money changer",
+"money changer",
+"머니 체인저"
+],
+[
+"환율",
+"exchange rate",
+"exchange rate",
+"익스체인지 레이트"
+],
+[
+"유심 카드",
+"SIM card",
+"SIM card",
+"심 카드"
+],
+[
+"짐 찾는 곳",
+"baggage claim",
+"baggage claim",
+"배기지 클레임"
+],
+[
+"호텔",
+"hotel",
+"hotel",
+"호텔"
+],
+[
+"예약",
+"reservation",
+"reserbasyon",
+"리세르바숀"
+],
+[
+"체크인",
+"check-in",
+"check-in",
+"체크인"
+],
+[
+"체크아웃",
+"check-out",
+"check-out",
+"체크아웃"
+],
+[
+"방",
+"room",
+"kwarto",
+"쿠와르토"
+],
+[
+"객실 열쇠",
+"room key",
+"yawe sa kwarto",
+"야웨 사 쿠와르토"
+],
+[
+"침대",
+"bed",
+"kama",
+"카마"
+],
+[
+"에어컨",
+"air conditioner",
+"aircon",
+"에어콘"
+],
+[
+"온수",
+"hot water",
+"init nga tubig",
+"이닛 응아 투비그"
+],
+[
+"냉수",
+"cold water",
+"bugnaw nga tubig",
+"부그나우 응아 투비그"
+],
+[
+"와이파이",
+"Wi-Fi",
+"Wi-Fi",
+"와이파이"
+],
+[
+"비밀번호",
+"password",
+"password",
+"패스워드"
+],
+[
+"조식",
+"breakfast",
+"pamahaw",
+"파마하우"
+],
+[
+"하룻밤",
+"one night",
+"usa ka gabii",
+"우사 카 가비이"
+],
+[
+"며칠",
+"how many days",
+"pila ka adlaw",
+"필라 카 아들라우"
+],
+[
+"오늘",
+"today",
+"karon",
+"카론"
+],
+[
+"내일",
+"tomorrow",
+"ugma",
+"우그마"
+],
+[
+"어제",
+"yesterday",
+"gahapon",
+"가하폰"
+]
+]
+}
+],
+"cmp": [
+[
+"감사합니다",
+"Salamat",
+"Salamat po",
+"살라맛"
+],
+[
+"얼마예요?",
+"Tagpila ni?",
+"Magkano ito?",
+"타그필라 니?"
+],
+[
+"맛있어요!",
+"Lami kaayo!",
+"Masarap!",
+"라미 카아요!"
+],
+[
+"네 / 아니요",
+"Oo / Dili",
+"Oo / Hindi",
+"오-오 / 디리"
+],
+[
+"없어요",
+"Wala / Walay",
+"Wala",
+"왈라 / 왈라이"
+],
+[
+"화장실이 어디예요?",
+"Asa ang CR?",
+"Saan ang CR?",
+"아사 앙 씨알?"
+],
+[
+"죄송합니다",
+"Pasayloa ko",
+"Pasensya na / Paumanhin",
+"파사이로아 코"
+],
+[
+"천천히 말해 주세요",
+"Hinay-hinay lang, palihug",
+"Pakibagalan po",
+"히나이-히나이 랑, 팔리후그"
+],
+[
+"몇 명이에요?",
+"Pila ka tawo?",
+"Ilan kayo?",
+"필라 카 타워?"
+],
+[
+"지금",
+"Karon",
+"Ngayon",
+"카론"
+],
+[
+"누구",
+"Kinsa",
+"Sino",
+"킨사"
+],
+[
+"왜",
+"Ngano",
+"Bakit",
+"응아노"
+]
+],
+"sound": [
+[
+"a",
+"아 (입을 크게 벌려 '아')",
+"Salamat 살라맛"
+],
+[
+"e",
+"에 ('에'와 '애'의 중간)",
+"yelo 예로"
+],
+[
+"i",
+"이",
+"tubig 투비그"
+],
+[
+"o",
+"오",
+"palihug 팔리후그"
+],
+[
+"u",
+"우",
+"Gusto 구스토"
+],
+[
+"ng",
+"ㅇ 받침과 같은 '응' 소리. 단어 첫머리에서도 '응'으로 시작",
+"ngalan 응알란 · nga 응아"
+],
+[
+"g",
+"ㄱ (영어의 hard g)",
+"saging 사깅"
+],
+[
+"모음 사이 끊음",
+"모음을 짧게 끊어 발음",
+"Oo 오-오 · gabii 가비이"
+]
+],
+"tips": [
+"<b>Palihug</b> (팔리후그) = '부탁합니다'. 문장 끝에 붙이면 공손해집니다. 예: Tubig, palihug. (물 주세요.)",
+"<b>Salamat / Daghang salamat / Salamat kaayo</b> = 고마워요 / 정말 고마워요 / 너무너무 고마워요.",
+"<b>po</b>는 타갈로그어 존댓말입니다. 비스아야에는 'po'를 쓰지 않으며, <b>Palihug</b>와 부드러운 말투, <b>Sir / Ma'am</b> 호칭으로 예의를 표현합니다.",
+"시장·가게에서: 여성 상인은 <b>Day</b>(인데이), 남성 상인은 <b>Dong</b>(도동), 연세 있는 분은 <b>Nang</b>(마낭)·<b>Nong</b>(마농)이라고 부르면 친근하고 공손하게 들립니다. <b>Ate</b>(아떼·언니), <b>Kuya</b>(쿠야·오빠)도 흔히 씁니다.",
+"<b>CR</b> = Comfort Room, 곧 화장실입니다. \"Asa ang CR?\" (화장실이 어디예요?)",
+"<b>Naa mo'y ~?</b> = '~ 있어요?' — Naa mo'y menu sa English? (영어 메뉴 있어요?) <b>Naa ba'y ~?</b> 도 같은 뜻입니다.",
+"<b>Tagpila?</b> = 값이 얼마예요? / <b>Pila?</b> = 얼마·몇 개? / <b>Pila tanan?</b> = 전부 얼마예요?",
+"<b>kaayo</b> = '매우'. 형용사 뒤에 붙입니다. Lami kaayo(정말 맛있어요), Mahal kaayo(너무 비싸요), Init kaayo(너무 더워요).",
+"<b>lang / ra</b> = '그냥·조금만'. 부탁을 부드럽게 만드는 말입니다. Tubig lang, palihug. (물만 주세요.)",
+"<b>Wala</b> = '없다'와 '왼쪽' 두 가지 뜻이 있습니다. 왼쪽을 말할 때는 <b>sa wala</b>라고 하면 분명합니다. '없어요'는 <b>Walay</b>(왈라이)로도 자주 말합니다.",
+"<b>Sige</b> (시게) = '좋아요·그래요'. 가게에서 '네' 대신 흔히 들립니다.",
+"타갈로그어 대신 세부아노어로: Saan(×) → <b>Asa</b>(○), Magkano(×) → <b>Tagpila/Pila</b>(○), Masarap(×) → <b>Lami</b>(○), Hindi(×) → <b>Dili</b>(○), Pasensya(×) → <b>Pasayloa ko</b>(○).",
+"화폐는 <b>페소(Piso, ₱)</b>입니다. 가격·시간에는 스페인어에서 온 숫자(uno, dos, tres … singkwenta, syento …)를 더 자주 씁니다. 시장·노점에서는 흥정이 되지만 쇼핑몰·마트·식당에서는 정찰제입니다.",
+"팁은 보통 필수가 아니며, 잔돈 정도만 남겨도 충분합니다."
+]
+}
