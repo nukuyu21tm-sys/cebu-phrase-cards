@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>세부아노어 회화 카드</title>
-<meta name="claude:search" content="세부아노어(비사야어) 회화와 단어를 카드로 보는 한국어 단어장 앱. 식당, 쇼핑, 일상, 공항 회화와 주제별 단어, 현지 표현과 발음 팁을 넘겨 보고, 검색하고, 별표로 모으고, 뜻을 가리고 연습한다. 지프니와 바다 그림이 있는 파란색과 망고색 화면. Cebuano Bisaya phrasebook, flashcards, travel vocabulary.">
+<meta name="claude:search" content="세부아노어(비사야어) 회화와 단어를 카드로 보는 한국어 단어장 앱. 식당, 쇼핑, 일상, 공항 회화, 복음과 기도, 태권도, 어린이 사역 표현과 주제별 단어, 현지 표현과 발음 팁을 넘겨 보고, 검색하고, 별표로 모으고, 뜻을 가리고 연습한다. 지프니와 바다 그림이 있는 파란색과 망고색 화면. Cebuano Bisaya phrasebook, flashcards, travel vocabulary.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#00688c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -126,6 +126,7 @@ const intro=[
 ['발음은 자신 있게','한글 발음은 실제 소리에 가깝게 적은 참고용입니다. 강세와 억양은 사람마다 조금씩 다르니, 원어민이 말할 때의 리듬을 흉내 내 보세요.'],
 ['모르는 표현 물어보기','<b>Unsaon nimo pagsulti kini sa Binisaya?</b><br>운사온 니모 파그술티 키니 사 비니사야?<br>이 표현은 세부아노어로 뭐예요?']];
 const numNote='20 이상의 수와 가격·시간에는 스페인어에서 온 숫자도 아주 흔히 씁니다. uno(1) dos(2) tres(3) kwatro(4) singko(5) sayis(6) syete(7) otso(8) nuybe(9) diyes(10) · baynte(20) traynta(30) kwarenta(40) singkwenta(50) saysenta(60) sitenta(70) otsenta(80) nobenta(90) · syento(100) mil(1,000)';
+const draftNote='<b>원어민 검수 전 초안입니다.</b> 현지에서 쓰기 전에 선교사님이나 현지 분께 확인하세요.';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rich=s=>esc(s).replace(/&#60;(\/?)b&#62;/g,'<$1b>');
@@ -159,7 +160,7 @@ function draw(){
   if(!h)h='<p class="empty">찾는 표현이 없습니다. 더 짧은 말로 검색해 보세요.</p>';
  }else if(v.tab==='tip'){const t=tips[v.tip]||tips[0];h=`<div class="head"><h2>${t[0]}</h2></div>`+tipList(t[1])}
  else if(v.tab==='fav'){shown=uniq(all.filter(c=>favs.has(c.key)));h=head('별표한 카드',shown)+(shown.length?cards(shown):'<p class="empty">자주 쓸 카드의 별을 누르면 여기에 모입니다.</p>')}
- else{const c=D[v.tab].find(c=>c.id===v[v.tab])||D[v.tab][0];shown=c.cards;h=head(c.name,shown)+(c.id==='num'?`<p class="note">${numNote}</p>`:'')+cards(shown)}
+ else{const c=D[v.tab].find(c=>c.id===v[v.tab])||D[v.tab][0];shown=c.cards;h=head(c.name,shown)+(c.id==='num'?`<p class="note">${numNote}</p>`:'')+(c.draft?`<p class="note">${draftNote}</p>`:'')+cards(shown)}
  $('out').innerHTML=h;save('cebu.view',v);
  const a=$('cats').querySelector('[aria-pressed=true]');if(a)$('cats').scrollLeft=a.offsetLeft-$('cats').offsetLeft-60;
 }

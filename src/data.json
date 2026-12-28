@@ -419,6 +419,521 @@
 "키나항란 바 나코 쿠하온 니?"
 ]
 ]
+},
+{
+"id": "meet",
+"name": "소개·인사",
+"draft": true,
+"rows": [
+[
+"안녕하세요! 만나서 반갑습니다",
+"Hello! Nice to meet you.",
+"Kumusta! Nalipay ko nga nakaila ka.",
+"쿠무스타! 날리파이 코 응아 나카일라 카."
+],
+[
+"제 이름은 ~입니다",
+"My name is ...",
+"Ako si ...",
+"아코 시 ..."
+],
+[
+"이름이 뭐예요?",
+"What is your name?",
+"Unsa imong ngalan?",
+"운사 이몽 응알란?"
+],
+[
+"우리는 한국에서 왔어요",
+"We are from Korea.",
+"Taga-Korea mi.",
+"타가 코레아 미."
+],
+[
+"우리는 한국의 교회에서 왔어요",
+"We are from a church in Korea.",
+"Gikan mi sa usa ka simbahan sa Korea.",
+"기칸 미 사 우사 카 심바한 사 코레아."
+],
+[
+"우리는 태권도를 가르치러 왔어요",
+"We came here to teach taekwondo.",
+"Mianhi mi aron motudlo og taekwondo.",
+"미안히 미 아론 모투들로 오그 태권도."
+],
+[
+"세부아노어를 조금밖에 못해요",
+"I only know a little Bisaya.",
+"Gamay ra ang akong nahibaloan nga Bisaya.",
+"가마이 라 앙 아콩 나히발로안 응아 비사야."
+],
+[
+"어디 사세요?",
+"Where do you live?",
+"Asa ka nagpuyo?",
+"아사 카 나그푸요?"
+],
+[
+"초대해 주셔서 감사합니다",
+"Thank you for inviting us.",
+"Salamat sa pagdapit kanamo.",
+"살라맛 사 파그다핏 카나모."
+],
+[
+"같이 사진 찍어도 돼요?",
+"Can we take a picture together?",
+"Pwede ta magpa-picture?",
+"푸웨데 타 막파 픽처?"
+],
+[
+"다음에 또 만나요",
+"See you again.",
+"Magkita ta pag-usab.",
+"막키타 타 파그우삽."
+],
+[
+"여러분을 잊지 않을게요",
+"We will not forget you all.",
+"Dili namo kamo kalimtan.",
+"디리 나모 카모 칼림탄."
+]
+]
+},
+{
+"id": "faith",
+"name": "복음·기도",
+"draft": true,
+"rows": [
+[
+"하나님은 당신을 사랑하세요",
+"God loves you.",
+"Gihigugma ka sa Dios.",
+"기히구그마 카 사 디오스."
+],
+[
+"예수님은 당신을 사랑하세요",
+"Jesus loves you.",
+"Gihigugma ka ni Jesus.",
+"기히구그마 카 니 헤수스."
+],
+[
+"예수님에 대해 이야기해도 될까요?",
+"May I tell you about Jesus?",
+"Pwede ba ko mosulti kanimo bahin kang Jesus?",
+"푸웨데 바 코 모술티 카니모 바힌 캉 헤수스?"
+],
+[
+"하나님이 세상과 우리를 만드셨어요",
+"God made the world and us.",
+"Gibuhat sa Dios ang kalibotan ug kita.",
+"기부핫 사 디오스 앙 칼리보탄 우그 키타."
+],
+[
+"우리는 모두 죄를 지었어요",
+"All of us have sinned.",
+"Kitang tanan nakasala.",
+"키탕 타난 나카살라."
+],
+[
+"죄 때문에 우리는 하나님과 멀어졌어요",
+"Because of sin, we are separated from God.",
+"Tungod sa sala, nahimulag kita sa Dios.",
+"퉁옷 사 살라, 나히물라그 키타 사 디오스."
+],
+[
+"예수님은 우리 죄 때문에 십자가에서 죽으셨어요",
+"Jesus died on the cross for our sins.",
+"Namatay si Jesus sa krus tungod sa atong mga sala.",
+"나마타이 시 헤수스 사 크루스 퉁옷 사 아통 망아 살라."
+],
+[
+"예수님은 사흘째 되는 날 다시 살아나셨어요",
+"Jesus rose again on the third day.",
+"Nabanhaw si Jesus sa ikatulong adlaw.",
+"나반하우 시 헤수스 사 이카툴롱 아들라우."
+],
+[
+"구원은 하나님의 선물이에요",
+"Salvation is a gift from God.",
+"Ang kaluwasan gasa sa Dios.",
+"앙 칼루와산 가사 사 디오스."
+],
+[
+"예수님을 믿으면 영원한 생명이 있어요",
+"If you believe in Jesus, you have eternal life.",
+"Kung motuo ka kang Jesus, aduna kay kinabuhing dayon.",
+"쿵 모투오 카 캉 헤수스, 아두나 카이 키나부힝 다욘."
+],
+[
+"예수님을 주님과 구주로 영접하고 싶으세요?",
+"Do you want to receive Jesus as your Lord and Savior?",
+"Gusto ka ba modawat kang Jesus isip imong Ginoo ug Manluluwas?",
+"구스토 카 바 모다왓 캉 헤수스 이십 이몽 기노오 우그 만룰루와스?"
+],
+[
+"기도 제목이 뭐예요?",
+"What is your prayer request?",
+"Unsa imong prayer request?",
+"운사 이몽 프레어 리퀘스트?"
+],
+[
+"당신을 위해 기도해도 될까요?",
+"May I pray for you?",
+"Pwede ba ko mag-ampo para kanimo?",
+"푸웨데 바 코 막암포 파라 카니모?"
+],
+[
+"함께 기도해요",
+"Let's pray.",
+"Mag-ampo ta.",
+"막암포 타."
+],
+[
+"예수님의 이름으로 기도합니다. 아멘",
+"In Jesus' name, Amen.",
+"Sa ngalan ni Jesus, Amen.",
+"사 응알란 니 헤수스, 아멘."
+],
+[
+"하나님을 찬양해요",
+"Let's praise God.",
+"Dayegon ta ang Dios.",
+"다예곤 타 앙 디오스."
+],
+[
+"하나님의 축복이 있기를 바라요",
+"May God bless you.",
+"Panalanginan ka sa Dios.",
+"파날랑이난 카 사 디오스."
+]
+]
+},
+{
+"id": "tkd",
+"name": "태권도",
+"draft": true,
+"rows": [
+[
+"이쪽으로 모이세요",
+"Come over here, everyone.",
+"Duol mo dinhi.",
+"두올 모 딘히."
+],
+[
+"줄을 서세요",
+"Please line up.",
+"Paglinya mo, palihug.",
+"파글리냐 모, 팔리후그."
+],
+[
+"준비됐어요?",
+"Are you ready?",
+"Andam na mo?",
+"안담 나 모?"
+],
+[
+"시작!",
+"Start!",
+"Sugod na!",
+"수곳 나!"
+],
+[
+"저를 잘 보세요",
+"Watch me.",
+"Tan-awa ninyo ko.",
+"탄아와 닌요 코."
+],
+[
+"저를 따라 하세요",
+"Follow me.",
+"Sunda ninyo ko.",
+"순다 닌요 코."
+],
+[
+"천천히 하세요",
+"Slowly.",
+"Hinay-hinay lang.",
+"히나이-히나이 랑."
+],
+[
+"한 번 더!",
+"One more time!",
+"Usa pa ka higayon!",
+"우사 파 카 히가욘!"
+],
+[
+"더 세게!",
+"Harder!",
+"Kusgi pa!",
+"쿠스기 파!"
+],
+[
+"더 높이 차세요!",
+"Kick higher!",
+"Taasa pa ang sipa!",
+"타아사 파 앙 시파!"
+],
+[
+"손을 올리세요",
+"Raise your hands.",
+"Ipataas ang inyong mga kamot.",
+"이파타아스 앙 인용 망아 카못."
+],
+[
+"크게 기합을 넣으세요!",
+"Shout loudly!",
+"Singgit og kusog!",
+"싱깃 오그 쿠소그!"
+],
+[
+"서로 간격을 두세요",
+"Keep a distance from each other.",
+"Pagdistansya mo sa usag usa.",
+"파그디스탄샤 모 사 우사그 우사."
+],
+[
+"다치지 않게 조심하세요",
+"Be careful so you don't get hurt.",
+"Pag-amping mo aron dili mo masakitan.",
+"파그암핑 모 아론 디리 모 마사키탄."
+],
+[
+"멈추세요!",
+"Stop!",
+"Hunong!",
+"후농!"
+],
+[
+"잠깐 쉬어요",
+"Let's rest for a while.",
+"Pahulay sa ta.",
+"파훌라이 사 타."
+],
+[
+"물 마시세요",
+"Drink some water.",
+"Inom mo og tubig.",
+"이놈 모 오그 투비그."
+],
+[
+"서로 인사하세요 (허리 숙여)",
+"Bow to each other.",
+"Yukbo mo sa usag usa.",
+"육보 모 사 우사그 우사."
+],
+[
+"아주 잘했어요!",
+"Very good!",
+"Maayo kaayo!",
+"마아요 카아요!"
+]
+]
+},
+{
+"id": "kids",
+"name": "어린이",
+"draft": true,
+"rows": [
+[
+"몇 살이에요?",
+"How old are you?",
+"Pila na imong edad?",
+"필라 나 이몽 에닷?"
+],
+[
+"같이 놀자!",
+"Let's play!",
+"Magdula ta!",
+"막둘라 타!"
+],
+[
+"앉으세요",
+"Sit down, everyone.",
+"Lingkod mo.",
+"링콧 모."
+],
+[
+"일어나세요",
+"Stand up, everyone.",
+"Tindog mo.",
+"틴도그 모."
+],
+[
+"조용히 해 주세요",
+"Please be quiet for a moment.",
+"Hilom sa mo, palihug.",
+"힐롬 사 모, 팔리후그."
+],
+[
+"잘 들어 보세요",
+"Listen, everyone.",
+"Paminaw mo.",
+"파미나우 모."
+],
+[
+"동그랗게 서세요",
+"Form a circle.",
+"Pagporma mo og lingin.",
+"파그포르마 모 오그 링인."
+],
+[
+"손뼉을 치세요!",
+"Clap your hands!",
+"Pakpak mo!",
+"팍팍 모!"
+],
+[
+"같이 노래해요",
+"Let's sing.",
+"Manganta ta.",
+"망안타 타."
+],
+[
+"두 팀으로 나눌게요",
+"Let's divide into two groups.",
+"Magbahin ta sa duha ka grupo.",
+"막바힌 타 사 두하 카 그루포."
+],
+[
+"누가 해 볼까요?",
+"Who wants to try?",
+"Kinsa'y gusto mosulay?",
+"킨사이 구스토 모술라이?"
+],
+[
+"다음은 네 차례야",
+"You're next.",
+"Ikaw na ang sunod.",
+"이카우 나 앙 수놋."
+],
+[
+"대단해!",
+"I'm impressed!",
+"Bilib ko nimo!",
+"빌립 코 니모!"
+],
+[
+"이거 너 줄게",
+"This is for you.",
+"Para ni nimo.",
+"파라 니 니모."
+],
+[
+"배고파?",
+"Are you hungry?",
+"Gigutom ka?",
+"기구톰 카?"
+],
+[
+"울지 마, 괜찮아",
+"Don't cry, it's okay.",
+"Ayaw paghilak, okay ra na.",
+"아야우 파그힐락, 오케이 라 나."
+],
+[
+"엄마 아빠는 어디 계셔?",
+"Where are your mom and dad?",
+"Asa imong mama ug papa?",
+"아사 이몽 마마 우그 파파?"
+]
+]
+},
+{
+"id": "sick",
+"name": "아플 때",
+"draft": true,
+"rows": [
+[
+"어디가 아파요?",
+"Where does it hurt?",
+"Asa ang sakit?",
+"아사 앙 사킷?"
+],
+[
+"여기가 아파요",
+"It hurts here.",
+"Sakit diri.",
+"사킷 디리."
+],
+[
+"머리가 아파요",
+"I have a headache.",
+"Sakit akong ulo.",
+"사킷 아콩 울로."
+],
+[
+"배가 아파요",
+"My stomach hurts.",
+"Sakit akong tiyan.",
+"사킷 아콩 티얀."
+],
+[
+"열이 나요",
+"I have a fever.",
+"Gihilantan ko.",
+"기힐란탄 코."
+],
+[
+"설사를 해요",
+"I have diarrhea.",
+"Gikalibanga ko.",
+"기칼리방아 코."
+],
+[
+"토했어요",
+"I vomited.",
+"Nagsuka ko.",
+"나그수카 코."
+],
+[
+"어지러워요",
+"I feel dizzy.",
+"Nalipong ko.",
+"날리퐁 코."
+],
+[
+"다쳐서 상처가 났어요",
+"I am wounded.",
+"Nasamdan ko.",
+"나삼단 코."
+],
+[
+"개에게 물렸어요",
+"A dog bit me.",
+"Gipaak ko og iro.",
+"기파악 코 오그 이로."
+],
+[
+"~ 알레르기가 있어요",
+"I'm allergic to ...",
+"Allergic ko sa ...",
+"알러직 코 사 ..."
+],
+[
+"약 있어요?",
+"Do you have medicine?",
+"Naa mo'y tambal?",
+"나아 모이 탐발?"
+],
+[
+"의사가 필요해요",
+"I need a doctor.",
+"Kinahanglan ko og doktor.",
+"키나항란 코 오그 독토르."
+],
+[
+"병원에 데려다주세요",
+"Please take me to the hospital.",
+"Palihug dad-a ko sa ospital.",
+"팔리후그 다드아 코 사 오스피탈."
+],
+[
+"구급차를 불러 주세요",
+"Please call an ambulance.",
+"Palihug pagtawag og ambulansya.",
+"팔리후그 파그타와그 오그 암불란샤."
+]
+]
 }
 ],
 "word": [
