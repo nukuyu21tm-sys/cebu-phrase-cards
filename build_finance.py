@@ -2,6 +2,8 @@
 import base64,hashlib,pathlib,subprocess,tempfile
 R=pathlib.Path(__file__).parent;S=R/'src';O=R/'finance'
 html=(S/'finance/index.html').read_text()
+for tag,name in(('/*%%EXTCSS%%*/','schedule.css'),('/*%%EXT%%*/','schedule.js')):
+    f=S/'finance'/name;html=html.replace(tag,f.read_text() if f.exists() else '')
 with tempfile.TemporaryDirectory() as t:
     t=pathlib.Path(t);(t/'c.txt').write_text(html)
     subprocess.run(['pyftsubset',S/'fonts/DoHyeon.ttf',f'--text-file={t/"c.txt"}','--flavor=woff2',f'--output-file={t/"s.woff2"}'],check=True)
