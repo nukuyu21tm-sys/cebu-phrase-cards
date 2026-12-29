@@ -1,9 +1,9 @@
 /* 일정: 하루 계획과 실제, 당번, 스케치 영상 콘티. 재정 기록과 섞이지 않게 별도 DB에 둔다. */
 {
 const SLOT=[['am','오전'],['pm','오후'],['ev','저녁']],HOW={same:'계획대로',changed:'바뀜',skip:'취소'},TIME={am:'아침',pm:'저녁'};
-const LEN=[30,60,90];
+const LEN=[300,360,420,480],mins=n=>n%60?`${n}초`:`${n/60}분`;
 const setup=()=>({key:'setup',teams:[],jobs:[{id:'dish',name:'설거지',am:true,pm:true}]});
-const newDay=d=>({key:d,slots:{am:{plan:'',how:'',real:''},pm:{plan:'',how:'',real:''},ev:{plan:'',how:'',real:''}},duty:{},theme:'',moment:'',voice:'',pray:'',len:60,cuts:[],edited:false});
+const newDay=d=>({key:d,slots:{am:{plan:'',how:'',real:''},pm:{plan:'',how:'',real:''},ev:{plan:'',how:'',real:''}},duty:{},theme:'',moment:'',voice:'',pray:'',len:360,cuts:[],edited:false});
 let S=setup(),D=new Map,cur='',part='plan',openSet=false;
 
 let sdb=null;
@@ -14,7 +14,7 @@ async function kv(mode,fn){
  if(!sdb)await sopen();let t;
  try{t=sdb.transaction('kv',mode)}catch{await sopen();t=sdb.transaction('kv',mode)}
  return new Promise((ok,no)=>{const r=fn(t.objectStore('kv'));t.oncomplete=()=>ok(r&&r.result);t.onabort=()=>no(t.error||new Error('abort'))})}
-async function load(){const all=await kv('readonly',s=>s.getAll());S=setup();D=new Map;for(const x of[...all,...wait.values()])if(x.key==='setup')S=x;else D.set(x.key,x);
+async function load(){const all=await kv('readonly',s=>s.getAll());S=setup();D=new Map;for(const x of[...all,...wait.values()])if(x.key==='setup')S=x;else{if(!LEN.includes(x.len))x.len=360;D.set(x.key,x)}
  if(!cur){const t=today();cur=M.from&&t<M.from?M.from:M.to&&t>M.to?M.to:t}}
 const D0=()=>D.get(cur)||newDay(cur);
 
@@ -58,7 +58,7 @@ const ANY=[null,2,['장소와 사람이 함께 보이는 전체 모습','사역�
 const cap=(s,n=40)=>s.length>n?s.slice(0,n-1)+'…':s;
 const works=o=>SLOT.flatMap(([k,name])=>did(o.slots[k]).map(text=>{const f=KINDS.find(x=>x[0].test(text))||ANY;return{name,text,w:f[1],shots:f[2]}})).map((x,i)=>({...x,i}));
 function storyboard(o){
- const n=nth(o.key),all=works(o),max={30:3,60:5,90:7}[o.len];
+ const n=nth(o.key),all=works(o),max=12;
  const pick=[...all].sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,max).sort((a,b)=>a.i-b.i);
  const c=[{t:'여는 장면',w:1,see:'숙소나 사역지의 아침 풍경, 문을 나서는 팀',say:cap([M.title,n?`${n}일차`:'',day(o.key)].filter(Boolean).join(' · '),60),hear:'잔잔한 음악 시작, 현장 소리'}];
  for(const x of pick)c.push({t:x.w>1?`${x.name} 사역`:x.name,w:x.w>2?2:1.4,see:x.shots.join('\n'),say:cap(x.text.replace(/\s*\([^)]*\)/g,'').trim()||x.text),hear:'음악 위에 현장 소리 살짝'});
@@ -66,20 +66,26 @@ function storyboard(o){
  if(o.voice.trim())c.push({t:'짧은 소감',w:2,see:`${o.voice.trim()} 가슴 위로 나오게, 조용한 곳에서`,say:`${o.voice.trim()}: (말한 내용을 자막으로)`,hear:'목소리. 질문: 오늘 가장 기억에 남는 순간은?'});
  c.push({t:'닫는 장면',w:1.2,see:'팀 전체 사진이나 저녁 하늘',say:[o.theme.trim(),o.pray.trim()&&'기도제목: '+lines(o.pray).join(', ')].filter(Boolean).join('\n')||'함께 기도해 주세요',hear:'음악을 천천히 마무리'});
  const W=c.reduce((a,x)=>a+x.w,0);let at=0,acc=0;
- return c.map(x=>{const from=at;acc+=x.w;at=Math.round(o.len*acc/W);return{t:x.t,sec:at-from,see:x.see,say:x.say,hear:x.hear}})}
+ return c.map(x=>{const from=at;acc+=x.w;at=Math.round(o.len*acc/W);const sec=at-from;return{t:x.t,sec,see:`${x.see}\n(4초 안팎 컷 ${Math.max(1,Math.round(sec/4))}개)`,say:x.say,hear:x.hear}})}
 const clock=n=>`${Math.floor(n/60)}:${pad(n%60)}`;
 const spans=c=>{let a=0;return c.map(x=>{const s=a;a+=x.sec;return`${clock(s)}~${clock(a)}`})};
 const head=o=>[M.title||'단기선교',nth(o.key)?`${nth(o.key)}일차`:'',day(o.key)].filter(Boolean).join(' · ');
-function cutsText(o){const s=spans(o.cuts);return`[스케치 영상 콘티] ${head(o)} (${o.len}초)\n\n`+o.cuts.map((c,i)=>`${i+1}. ${c.t} (${s[i]})\n화면: ${lines(c.see).join(' / ')}\n자막: ${lines(c.say).join(' / ')||'없음'}\n소리: ${lines(c.hear).join(' / ')||'없음'}`).join('\n\n')}
+function cutsText(o){const s=spans(o.cuts);return`[스케치 영상 콘티] ${head(o)} (${mins(o.cuts.reduce((a,c)=>a+c.sec,0))})\n\n`+o.cuts.map((c,i)=>`${i+1}. ${c.t} (${s[i]})\n화면: ${lines(c.see).join(' / ')}\n자막: ${lines(c.say).join(' / ')||'없음'}\n소리: ${lines(c.hear).join(' / ')||'없음'}`).join('\n\n')}
 const team=id=>S.teams.find(t=>t.id===id);
 const duties=()=>['am','pm'].flatMap(w=>S.jobs.filter(j=>j[w]).map(j=>({w,j,k:`${j.id}:${w}`})));
 function dayText(o){
  const a=SLOT.map(([k,n])=>{const s=o.slots[k],l=s.how?did(s):lines(s.plan);return s.how==='skip'?`${n}: 취소${s.plan.trim()?` (${lines(s.plan).join(', ')})`:''}`:l.length?`${n}: ${l.join(', ')}`:''}).filter(Boolean);
  const b=duties().filter(x=>team(o.duty[x.k])).map(x=>{const t=team(o.duty[x.k]);return`${TIME[x.w]} ${x.j.name}: ${t.name}${t.who?` (${t.who})`:''}`});
  return[`[${head(o)}]`,...a,...(b.length?['','당번',...b]:[])].join('\n')}
-async function send(text){
- if(matchMedia('(pointer:coarse)').matches&&navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text);toast('글을 복사했습니다. 메신저에 붙여 넣으세요.')}catch(x){fail(x,'복사하지 못했습니다.')}}
+/* Claude에게 보내는 글: 콘티를 쓰는 데 필요한 그날 기록만 담는다. 당번과 지출은 넣지 않는다. */
+function reportText(o){
+ const a=SLOT.map(([k,n])=>{const s=o.slots[k],p=lines(s.plan).join(', '),x=lines(s.real).join(', ');if(!p&&!x)return'';
+  return`${n} (${HOW[s.how]||'결과 안 적음'})${p?`\n- 계획: ${p}`:''}${x&&s.how?`\n- ${{same:'더한 내용',changed:'실제',skip:'취소 이유'}[s.how]}: ${x}`:''}`}).filter(Boolean);
+ const b=[['오늘을 한 문장으로',o.theme],['기억에 남는 장면',o.moment],['소감을 말할 사람',o.voice],['기도제목',o.pray]].filter(x=>x[1].trim()).map(([n,v])=>`${n}: ${lines(v).join(', ')}`);
+ return[`[오늘 기록: 스케치 영상 콘티 부탁] ${head(o)}`,`영상 길이: ${mins(o.len)}`,'',...a,...(b.length?['',...b]:[])].join('\n')}
+async function send(text,copy){
+ if(!copy&&matchMedia('(pointer:coarse)').matches&&navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);toast('글을 복사했습니다. 대화창에 붙여 넣으세요.')}catch(x){fail(x,'복사하지 못했습니다.')}}
 
 /* 화면 */
 const area=(f,l,v,p='',n=600)=>`<label for="pl-${f.replace(/\W/g,'-')}">${l}</label><textarea id="pl-${f.replace(/\W/g,'-')}" data-pl="${f}" maxlength="${n}" rows="2" placeholder="${p}">${esc(v)}</textarea>`;
@@ -102,11 +108,11 @@ function dutyView(o){
  <div class="pair" style="margin-top:12px"><input id="pl-newjob" maxlength="20" autocomplete="off" aria-label="새 할 일 이름" placeholder="예: 화장실, 거실"><button class="btn" data-pladd="jobs">추가</button></div></details>`}
 function cutView(o){
  const w=works(o),un=SLOT.some(([k])=>!o.slots[k].how&&o.slots[k].plan.trim()),sp=spans(o.cuts);
- return`<p class="soft">일정에 적은 내용으로 콘티를 짭니다. 아래 칸은 비워 두어도 됩니다.</p>`
+ return`<p class="soft">그날 기록을 복사해 Claude에게 보내면 콘티와 노래 가사를 써 드립니다. 아래 칸은 비워 두어도 됩니다.</p>`
  +line('theme','오늘을 한 문장으로',o.theme,'예: 함께 웃고 함께 기도한 하루')+area('moment','기억에 남는 장면',o.moment,'예: 처음엔 숨던 아이가 먼저 손을 잡음',300)+line('voice','소감을 말할 사람',o.voice,'이름',30)+area('pray','기도제목',o.pray,'한 줄에 하나씩 적어 주세요',300)
- +`<div class="lab">영상 길이</div><div class="chips">${LEN.map(n=>`<button data-pllen="${n}" aria-pressed="${o.len===n}">${n}초</button>`).join('')}</div>`
- +(w.length?(un?'<p class="soft" style="margin-top:14px">진행 결과를 고르지 않은 때는 계획을 한 것으로 보고 짭니다.</p>':''):'<p class="soft" style="margin-top:14px">일정에 이날 한 일을 먼저 적어 주세요.</p>')
- +`<div class="acts"><button class="btn" data-pldo="make">${o.cuts.length?'콘티 다시 짜기':'콘티 짜기'}</button>${o.cuts.length?'<button class="btn line" data-pldo="sharecuts">콘티 보내기</button>':''}</div>`
+ +`<div class="lab">영상 길이</div><div class="chips">${LEN.map(n=>`<button data-pllen="${n}" aria-pressed="${o.len===n}">${mins(n)}</button>`).join('')}</div>`
+ +(w.length?(un?'<p class="soft" style="margin-top:14px">진행 결과를 아직 고르지 않은 때가 있습니다. 일정에서 먼저 골라 주세요.</p>':''):'<p class="soft" style="margin-top:14px">일정에 이날 한 일을 먼저 적어 주세요.</p>')
+ +`<div class="acts"><button class="btn" data-pldo="report">오늘 기록 복사하기</button></div><p class="soft">Claude의 ‘매일 밤 영상 콘티와 노래 만들기’ 대화에 붙여 넣으세요.</p><h2>인터넷이 없을 때</h2><p class="soft">앱이 정해진 틀로 간단히 짭니다.</p><div class="acts"><button class="btn line" data-pldo="make">${o.cuts.length?'간단 콘티 다시 짜기':'간단 콘티 짜기'}</button>${o.cuts.length?'<button class="btn line" data-pldo="sharecuts">콘티 보내기</button>':''}</div>`
  +(o.cuts.length?`<ol class="pl-cuts">${o.cuts.map((c,i)=>`<li><div class="pl-cut"><b>${i+1}. ${esc(c.t)}</b><span>${sp[i]}</span></div>${area(`cut.${i}.see`,'화면',c.see)}${area(`cut.${i}.say`,'자막',c.say)}${area(`cut.${i}.hear`,'소리',c.hear)}</li>`).join('')}</ol>`:'')}
 function view(){
  const o=D0(),n=nth(cur);
@@ -114,6 +120,7 @@ function view(){
  <div class="pl-seg">${[['plan','일정'],['duty','당번'],['cut','콘티']].map(([i,t])=>`<button data-plpart="${i}" aria-pressed="${part===i}">${t}</button>`).join('')}</div>${{plan:planView,duty:dutyView,cut:cutView}[part](o)}`}
 
 const doing={
+ report(){const o=D0();if(!works(o).length)return toast('일정에 이날 한 일을 먼저 적어 주세요.');return send(reportText(o),true)},
  shareday:()=>send(dayText(D0())),sharecuts:()=>send(cutsText(D0())),
  async make(){const o=D0();if(!works(o).length)return toast('일정에 이날 한 일을 먼저 적어 주세요.');
   if(o.edited&&!await ask('직접 고친 콘티가 있습니다. 새로 짜면 고친 내용이 사라집니다.','다시 짜기'))return;
@@ -153,7 +160,7 @@ function verify(j){
   for(const[k]of SLOT){const x=d.slots[k]||{};o.slots[k]={plan:str(x.plan,600),how:Object.hasOwn(HOW,x.how)?x.how:'',real:str(x.real,600)}}
   for(const[k,v]of Object.entries(d.duty||{}))if(/^\w{1,40}:(am|pm)$/.test(k)&&typeof v==='string')o.duty[k]=v.slice(0,40);
   o.theme=str(d.theme,60);o.moment=str(d.moment,300);o.voice=str(d.voice,30);o.pray=str(d.pray,300);if(LEN.includes(d.len))o.len=d.len;o.edited=!!d.edited;
-  o.cuts=d.cuts.slice(0,20).map(c=>({t:str(c.t,40),sec:Number.isInteger(c.sec)&&c.sec>=0&&c.sec<=90?c.sec:no(),see:str(c.see,600),say:str(c.say,600),hear:str(c.hear,600)}));return o});
+  o.cuts=d.cuts.slice(0,20).map(c=>({t:str(c.t,40),sec:Number.isInteger(c.sec)&&c.sec>=0&&c.sec<=480?c.sec:no(),see:str(c.see,600),say:str(c.say,600),hear:str(c.hear,600)}));return o});
  return{setup:s,days}}
 const reset=()=>{clearTimeout(timer);wait.clear();seen.clear();openSet=false;cur=''};
 EXT.push({id:'plan',name:'일정',load,view,after(){},click,
