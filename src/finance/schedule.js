@@ -14,7 +14,7 @@ async function kv(mode,fn){
  if(!sdb)await sopen();let t;
  try{t=sdb.transaction('kv',mode)}catch{await sopen();t=sdb.transaction('kv',mode)}
  return new Promise((ok,no)=>{const r=fn(t.objectStore('kv'));t.oncomplete=()=>ok(r&&r.result);t.onabort=()=>no(t.error||new Error('abort'))})}
-async function load(){const all=await kv('readonly',s=>s.getAll());S=setup();D=new Map;for(const x of all)if(x.key==='setup')S=x;else D.set(x.key,x);
+async function load(){const all=await kv('readonly',s=>s.getAll());S=setup();D=new Map;for(const x of[...all,...wait.values()])if(x.key==='setup')S=x;else D.set(x.key,x);
  if(!cur){const t=today();cur=M.from&&t<M.from?M.from:M.to&&t>M.to?M.to:t}}
 const D0=()=>D.get(cur)||newDay(cur);
 
@@ -33,8 +33,8 @@ const move=(d,n)=>{const[y,m,x]=d.split('-').map(Number),t=new Date(Date.UTC(y,m
 const gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const nth=d=>M.from&&d>=M.from&&(!M.to||d<=M.to)?gap(M.from,d)+1:0;
 const lines=s=>s.split(/\n/).map(x=>x.replace(/^[\s\-·•*]+/,'').trim()).filter(Boolean);
-/* 실제로 한 일: 취소한 때는 빼고, 실제를 적지 않았으면 계획을 쓴다. */
-const did=s=>s.how==='skip'?[]:lines(s.how==='changed'?s.real:s.real.trim()?s.real:s.plan);
+/* 실제로 한 일: 취소한 때는 빼고, 바뀐 때는 실제만, 계획대로면 계획에 더 적은 내용을 붙인다. */
+const did=s=>s.how==='skip'?[]:s.how==='changed'?lines(s.real):[...lines(s.plan),...(s.how?lines(s.real):[])];
 
 /* 콘티: 적은 글에서 사역 종류를 찾아 찍을 장면을 고른다. 자막은 적은 글만 쓰고 없는 일을 지어내지 않는다. */
 const KINDS=[
@@ -42,7 +42,7 @@ const KINDS=[
  [/어린이|아이|유치|주일학교|성경학교|VBS|풍선|게임|레크/i,3,['모여드는 아이들과 장소 전체','함께 만들고 노는 손 가까이','환하게 웃는 순간 (얼굴이 나오는 아이는 허락을 먼저 확인)']],
  [/의료|진료|치과|약국|혈압/,3,['기다리는 분들과 진료 장소 전체','맞이하고 안내하는 손 가까이','인사를 나누는 모습 (환자 얼굴은 허락을 먼저 확인)']],
  [/전도|복음|노방|축호/,3,['거리나 마을을 걸어가는 팀 뒷모습','인사하고 건네는 손 가까이','이야기를 나누는 옆모습']],
- [/학교/,3,['학교 정문과 운동장 전체','선생님과 학생을 만나는 손 가까이','함께 웃는 순간 (얼굴이 나오는 아이는 허락을 먼저 확인)']],
+ [/학교|초교|초등|중고등/,3,['학교 정문과 운동장 전체','선생님과 학생을 만나는 손 가까이','함께 웃는 순간 (얼굴이 나오는 아이는 허락을 먼저 확인)']],
  [/심방|가정|홈스테이/,3,['집으로 들어가는 길과 문 앞 인사','둘러앉아 이야기하는 모습','손을 잡고 기도하는 모습']],
  [/회의|평가|연습|리허설|훈련|준비/,1,['모여 준비하는 팀 전체','적거나 연습하는 손 가까이','서로 웃는 순간']],
  [/환영|welcome/i,2,['환영하는 자리 전체','인사하며 맞잡는 손 가까이','처음 만나 웃는 얼굴']],
@@ -52,8 +52,8 @@ const KINDS=[
  [/공사|건축|페인트|수리|보수|벽화|노력봉사|청소/,3,['일하기 전 모습 전체','붓이나 도구를 쥔 손 가까이','같은 자리에서 찍은 끝난 뒤 모습']],
  [/이미용|미용|이발/,3,['차례를 기다리는 모습 전체','가위와 손 가까이','거울을 보며 웃는 얼굴']],
  [/공항|이동|출발|도착|버스|차량|비행|체크인|귀국/,1,['짐과 함께 움직이는 팀','창밖으로 지나가는 풍경','도착해서 내리는 발걸음']],
- [/식사|아침밥|점심|저녁밥|간식|요리/,1,['차려진 음식 가까이','둘러앉은 모습 전체','한 입 먹고 웃는 표정']],
- [/관광|투어|문화|체험|시장|바다|휴식|자유/,1,['장소가 한눈에 보이는 풍경','걸으며 구경하는 뒷모습','함께 웃는 순간']]];
+ [/관광|투어|문화|체험|시장|바다|휴식|자유/,1,['장소가 한눈에 보이는 풍경','걸으며 구경하는 뒷모습','함께 웃는 순간']],
+ [/식사|아침밥|점심|저녁밥|간식|요리/,1,['차려진 음식 가까이','둘러앉은 모습 전체','한 입 먹고 웃는 표정']]];
 const ANY=[null,2,['장소와 사람이 함께 보이는 전체 모습','사역하는 손 가까이','사람들의 표정']];
 const cap=(s,n=40)=>s.length>n?s.slice(0,n-1)+'…':s;
 const works=o=>SLOT.flatMap(([k,name])=>did(o.slots[k]).map(text=>{const f=KINDS.find(x=>x[0].test(text))||ANY;return{name,text,w:f[1],shots:f[2]}})).map((x,i)=>({...x,i}));
@@ -61,7 +61,7 @@ function storyboard(o){
  const n=nth(o.key),all=works(o),max={30:3,60:5,90:7}[o.len];
  const pick=[...all].sort((a,b)=>b.w-a.w||a.i-b.i).slice(0,max).sort((a,b)=>a.i-b.i);
  const c=[{t:'여는 장면',w:1,see:'숙소나 사역지의 아침 풍경, 문을 나서는 팀',say:cap([M.title,n?`${n}일차`:'',day(o.key)].filter(Boolean).join(' · '),60),hear:'잔잔한 음악 시작, 현장 소리'}];
- for(const x of pick)c.push({t:`${x.name} 사역`,w:x.w>2?2:1.4,see:x.shots.join('\n'),say:cap(x.text),hear:'음악 위에 현장 소리 살짝'});
+ for(const x of pick)c.push({t:x.w>1?`${x.name} 사역`:x.name,w:x.w>2?2:1.4,see:x.shots.join('\n'),say:cap(x.text.replace(/\s*\([^)]*\)/g,'').trim()||x.text),hear:'음악 위에 현장 소리 살짝'});
  if(o.moment.trim())c.push({t:'오늘의 한 장면',w:1.6,see:`${o.moment.trim()}\n이 순간의 영상이나 사진을 천천히`,say:cap(lines(o.moment)[0]||''),hear:'음악을 줄이고 현장 소리를 크게'});
  if(o.voice.trim())c.push({t:'짧은 소감',w:2,see:`${o.voice.trim()} 가슴 위로 나오게, 조용한 곳에서`,say:`${o.voice.trim()}: (말한 내용을 자막으로)`,hear:'목소리. 질문: 오늘 가장 기억에 남는 순간은?'});
  c.push({t:'닫는 장면',w:1.2,see:'팀 전체 사진이나 저녁 하늘',say:[o.theme.trim(),o.pray.trim()&&'기도제목: '+lines(o.pray).join(', ')].filter(Boolean).join('\n')||'함께 기도해 주세요',hear:'음악을 천천히 마무리'});
