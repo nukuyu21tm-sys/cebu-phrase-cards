@@ -108,11 +108,11 @@ function dutyView(o){
  <div class="pair" style="margin-top:12px"><input id="pl-newjob" maxlength="20" autocomplete="off" aria-label="새 할 일 이름" placeholder="예: 화장실, 거실"><button class="btn" data-pladd="jobs">추가</button></div></details>`}
 function cutView(o){
  const w=works(o),un=SLOT.some(([k])=>!o.slots[k].how&&o.slots[k].plan.trim()),sp=spans(o.cuts);
- return`<p class="soft">그날 기록을 복사해 Claude에게 보내면 콘티를 써 드립니다. 아래 칸은 비워 두어도 됩니다.</p>`
+ return`<p class="soft">그날 기록을 복사해 Claude에게 보내면 콘티와 노래 가사를 써 드립니다. 아래 칸은 비워 두어도 됩니다.</p>`
  +line('theme','오늘을 한 문장으로',o.theme,'예: 함께 웃고 함께 기도한 하루')+area('moment','기억에 남는 장면',o.moment,'예: 처음엔 숨던 아이가 먼저 손을 잡음',300)+line('voice','소감을 말할 사람',o.voice,'이름',30)+area('pray','기도제목',o.pray,'한 줄에 하나씩 적어 주세요',300)
  +`<div class="lab">영상 길이</div><div class="chips">${LEN.map(n=>`<button data-pllen="${n}" aria-pressed="${o.len===n}">${mins(n)}</button>`).join('')}</div>`
  +(w.length?(un?'<p class="soft" style="margin-top:14px">진행 결과를 아직 고르지 않은 때가 있습니다. 일정에서 먼저 골라 주세요.</p>':''):'<p class="soft" style="margin-top:14px">일정에 이날 한 일을 먼저 적어 주세요.</p>')
- +`<div class="acts"><button class="btn" data-pldo="report">오늘 기록 복사하기</button></div><p class="soft">Claude 앱의 콘티 대화에 붙여 넣으세요.</p><h2>인터넷이 없을 때</h2><p class="soft">앱이 정해진 틀로 간단히 짭니다.</p><div class="acts"><button class="btn line" data-pldo="make">${o.cuts.length?'간단 콘티 다시 짜기':'간단 콘티 짜기'}</button>${o.cuts.length?'<button class="btn line" data-pldo="sharecuts">콘티 보내기</button>':''}</div>`
+ +`<div class="acts"><button class="btn" data-pldo="report">오늘 기록 복사하기</button></div><p class="soft">Claude의 ‘매일 밤 영상 콘티와 노래 만들기’ 대화에 붙여 넣으세요.</p><h2>인터넷이 없을 때</h2><p class="soft">앱이 정해진 틀로 간단히 짭니다.</p><div class="acts"><button class="btn line" data-pldo="make">${o.cuts.length?'간단 콘티 다시 짜기':'간단 콘티 짜기'}</button>${o.cuts.length?'<button class="btn line" data-pldo="sharecuts">콘티 보내기</button>':''}</div>`
  +(o.cuts.length?`<ol class="pl-cuts">${o.cuts.map((c,i)=>`<li><div class="pl-cut"><b>${i+1}. ${esc(c.t)}</b><span>${sp[i]}</span></div>${area(`cut.${i}.see`,'화면',c.see)}${area(`cut.${i}.say`,'자막',c.say)}${area(`cut.${i}.hear`,'소리',c.hear)}</li>`).join('')}</ol>`:'')}
 function view(){
  const o=D0(),n=nth(cur);
