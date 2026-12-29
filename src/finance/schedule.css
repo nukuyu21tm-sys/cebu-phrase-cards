@@ -1,0 +1,27 @@
+.pl-day{display:grid;grid-template-columns:50px 1fr 50px;gap:8px;align-items:center}
+.pl-day button{height:50px;border-radius:10px;background:var(--tint);font-size:22px}
+.pl-when{margin:10px 0 0;text-align:center;font-weight:600}
+.pl-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 20px}
+.pl-seg button{height:48px;border-radius:10px;background:var(--tint);font:20px var(--sign)}
+.pl-seg [aria-pressed=true]{background:var(--brand);color:#fff}
+main textarea{display:block;width:100%;min-height:76px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px;resize:vertical;field-sizing:content}
+main textarea:focus{border-color:var(--in);outline:0}
+.pl-slot{border-top:1px solid var(--line);padding:18px 0 22px}
+.pl-slot h2{margin:0}
+.pl-slot label{margin-top:12px}
+.pl-slot .chips{margin-top:12px}
+.pl-duty{list-style:none;margin:0;padding:0}
+.pl-duty li{display:grid;grid-template-columns:1fr minmax(130px,46%);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pl-duty small{display:block;color:var(--soft);font-size:14px}
+.pl-set{margin-top:28px;border-top:1px solid var(--line)}
+.pl-set summary{min-height:52px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline}
+.pl-item{border-bottom:1px solid var(--line);padding:12px 0}
+.pl-item .pair+.pair{margin-top:8px}
+.pl-item .pair button{min-height:44px;padding:0 8px;text-decoration:underline}
+.pl-cuts{list-style:none;margin:0;padding:0}
+.pl-cuts li{border-top:1px solid var(--line);padding:16px 0}
+.pl-cuts label{font-size:15px;margin:10px 0 4px}
+.pl-cuts textarea{min-height:52px}
+.pl-cut{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pl-cut b{font:400 20px/1.2 var(--sign)}
+.pl-cut span{color:var(--soft);font-size:15px;white-space:nowrap}
