@@ -417,7 +417,7 @@ async function loadPlan(j){
  try{
   if(j.v!==1)throw new Error('format');
   const dt=s=>/^\d{4}-\d\d-\d\d$/.test(s);
-  if(typeof j.title==='string'&&!m.title)m.title=j.title.slice(0,60);for(const k of['from','to'])if(dt(j[k])&&!m[k])m[k]=j[k];
+  if(typeof j.title==='string'&&!m.title)m.title=j.title.slice(0,60);for(const k of['from','to'])if(dt(j[k])&&(!m[k]||j.was&&m[k]===j.was[k]))m[k]=j[k];
   if(j.budget){m.budget={};m.items=[];
    for(const i of j.budget.items){
     const name=clean(i.cat),amount=+i.amount,rate=i.cur==='KRW'?1:+(j.budget.rates||{})[i.cur]||rateOf(i.cur);if(!name||!(amount>0)||!CUR[i.cur]||!(rate>0))throw new Error('format');
@@ -428,8 +428,8 @@ async function loadPlan(j){
   if(!n&&!ext.length)throw new Error('empty')
  }catch(x){console.error(x);return toast('계획 파일을 읽지 못했습니다. 지금 내용은 그대로입니다.')}
  const what=[n&&'예산',...ext.map(([x])=>x.name)].filter(Boolean).join(', ');
- if(!await ask(`계획 파일의 ${what}을(를) 불러옵니다. ${n?'이미 적어 둔 예산은 이 내용으로 바뀝니다. ':''}${ext.map(([x])=>x.merge?`${x.name}은(는) 비어 있는 칸만 채웁니다. `:`${x.name}은(는) 이 내용으로 바뀝니다. `).join('')}수입·지출 기록은 그대로 둡니다.`,'불러오기'))return;
- try{m.changes++;await saveMeta(m);M=m;for(const[x,v]of ext)await(x.merge||x.restore)(v);await reload();draw();toast(`${what}을(를) 불러왔습니다.`)}catch(x){fail(x,'불러오지 못했습니다.')}}
+ if(!await ask(`계획 파일의 ${what} 내용을 불러옵니다. ${n?'이미 적어 둔 예산은 이 내용으로 바뀝니다. ':''}${ext.map(([x])=>x.merge?`${x.name}에 직접 적거나 고친 칸은 그대로 두고 나머지를 채웁니다. `:`${x.name}은(는) 이 내용으로 바뀝니다. `).join('')}수입·지출 기록은 그대로 둡니다.`,'불러오기'))return;
+ try{m.changes++;await saveMeta(m);M=m;for(const[x,v]of ext)await(x.merge||x.restore)(v);await reload();draw();toast(`${what} 내용을 불러왔습니다.`)}catch(x){fail(x,'불러오지 못했습니다.')}}
 async function restore(f){
  let d;try{const j=JSON.parse(await f.text());if(j&&j.app==='mission-plan')return await loadPlan(j);d=check(j)}catch(x){console.error(x);return toast('이 앱에서 만든 백업 파일이 아니거나 파일이 손상되었습니다. 지금 기록은 그대로입니다.')}
  if((E.length||d.ext.length)&&!await ask(`백업에 있는 재정 기록 ${d.es.length}건을 불러옵니다. 지금 있는 재정 기록 ${E.length}건과 예산은 지워지고 백업 내용으로 바뀝니다.${d.ext.map(([x])=>` ${x.name}도 백업 내용으로 바뀝니다.`).join('')}`,'불러오기'))return;
