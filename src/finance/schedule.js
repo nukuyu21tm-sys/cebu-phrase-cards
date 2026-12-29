@@ -157,7 +157,7 @@ function verify(j){
  if(!j||!j.setup||!Array.isArray(j.setup.teams)||!Array.isArray(j.setup.jobs)||!Array.isArray(j.days))no();
  const s={key:'setup',teams:j.setup.teams.map(t=>({id:id(t.id),name:clean(t.name)||no(),who:str(t.who,100)})),jobs:j.setup.jobs.map(t=>({id:id(t.id),name:clean(t.name)||no(),am:!!t.am,pm:!!t.pm}))};
  const days=j.days.map(d=>{if(!d||!/^\d{4}-\d\d-\d\d$/.test(d.key)||!d.slots||!Array.isArray(d.cuts))no();const o=newDay(d.key);
-  for(const[k]of SLOT){const x=d.slots[k]||{};o.slots[k]={plan:str(x.plan,600),how:Object.hasOwn(HOW,x.how)?x.how:'',real:str(x.real,600)}}
+  for(const[k]of SLOT){const x=d.slots[k]||{};o.slots[k]={plan:str(x.plan,600),how:Object.hasOwn(HOW,x.how)?x.how:'',real:str(x.real,600)};if(d.was&&typeof d.was[k]==='string')(o.was||={})[k]=d.was[k].slice(0,600)}
   for(const[k,v]of Object.entries(d.duty||{}))if(/^\w{1,40}:(am|pm)$/.test(k)&&typeof v==='string')o.duty[k]=v.slice(0,40);
   o.theme=str(d.theme,60);o.moment=str(d.moment,300);o.voice=str(d.voice,30);o.pray=str(d.pray,300);if(LEN.includes(d.len))o.len=d.len;o.edited=!!d.edited;
   o.cuts=d.cuts.slice(0,20).map(c=>({t:str(c.t,40),sec:Number.isInteger(c.sec)&&c.sec>=0&&c.sec<=480?c.sec:no(),see:str(c.see,600),say:str(c.say,600),hear:str(c.hear,600)}));return o});
@@ -167,11 +167,11 @@ EXT.push({id:'plan',name:'일정',load,view,after(){},click,
  async dump(){if(!await flush())throw new Error('flush');return{setup:S,days:[...D.values()]}},
  check:verify,
  async restore(v){reset();await kv('readwrite',s=>{s.clear();s.put(v.setup);for(const d of v.days)s.put(d)});await load()},
- /* 기본 계획 파일: 비어 있는 칸만 채우고 이미 적은 내용은 그대로 둔다. */
+ /* 계획 파일: 비어 있는 칸과, 이전 계획 파일(was)이 채운 뒤 손대지 않은 칸만 바꾼다. 직접 적은 내용은 그대로 둔다. */
  async merge(v){
   await flush();
   for(const k of['teams','jobs'])for(const x of v.setup[k])if(!S[k].some(y=>y.name===x.name))S[k].push(x);
-  const put=[S];for(const n of v.days){const o=D.get(n.key)||newDay(n.key);for(const[k]of SLOT)if(!o.slots[k].plan.trim())o.slots[k].plan=n.slots[k].plan;D.set(o.key,o);put.push(o)}
+  const put=[S];for(const n of v.days){const o=D.get(n.key)||newDay(n.key);for(const[k]of SLOT){const s=o.slots[k];if(!s.plan.trim()||n.was&&s.plan===n.was[k])s.plan=n.slots[k].plan}delete o.was;D.set(o.key,o);put.push(o)}
   await kv('readwrite',s=>{for(const o of put)s.put(o)});cur='';await load()},
  async clear(){reset();await kv('readwrite',s=>s.clear());await load()}});
 }
