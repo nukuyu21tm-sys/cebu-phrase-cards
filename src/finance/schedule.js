@@ -77,9 +77,15 @@ function dayText(o){
  const a=SLOT.map(([k,n])=>{const s=o.slots[k],l=s.how?did(s):lines(s.plan);return s.how==='skip'?`${n}: 취소${s.plan.trim()?` (${lines(s.plan).join(', ')})`:''}`:l.length?`${n}: ${l.join(', ')}`:''}).filter(Boolean);
  const b=duties().filter(x=>team(o.duty[x.k])).map(x=>{const t=team(o.duty[x.k]);return`${TIME[x.w]} ${x.j.name}: ${t.name}${t.who?` (${t.who})`:''}`});
  return[`[${head(o)}]`,...a,...(b.length?['','당번',...b]:[])].join('\n')}
-async function send(text){
- if(matchMedia('(pointer:coarse)').matches&&navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text);toast('글을 복사했습니다. 메신저에 붙여 넣으세요.')}catch(x){fail(x,'복사하지 못했습니다.')}}
+/* Claude에게 보내는 글: 콘티를 쓰는 데 필요한 그날 기록만 담는다. 당번과 지출은 넣지 않는다. */
+function reportText(o){
+ const a=SLOT.map(([k,n])=>{const s=o.slots[k],p=lines(s.plan).join(', '),x=lines(s.real).join(', ');if(!p&&!x)return'';
+  return`${n} (${HOW[s.how]||'결과 안 적음'})${p?`\n- 계획: ${p}`:''}${x&&s.how?`\n- ${{same:'더한 내용',changed:'실제',skip:'취소 이유'}[s.how]}: ${x}`:''}`}).filter(Boolean);
+ const b=[['오늘을 한 문장으로',o.theme],['기억에 남는 장면',o.moment],['소감을 말할 사람',o.voice],['기도제목',o.pray]].filter(x=>x[1].trim()).map(([n,v])=>`${n}: ${lines(v).join(', ')}`);
+ return[`[오늘 기록: 스케치 영상 콘티 부탁] ${head(o)}`,`영상 길이: ${o.len}초`,'',...a,...(b.length?['',...b]:[])].join('\n')}
+async function send(text,copy){
+ if(!copy&&matchMedia('(pointer:coarse)').matches&&navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);toast('글을 복사했습니다. 대화창에 붙여 넣으세요.')}catch(x){fail(x,'복사하지 못했습니다.')}}
 
 /* 화면 */
 const area=(f,l,v,p='',n=600)=>`<label for="pl-${f.replace(/\W/g,'-')}">${l}</label><textarea id="pl-${f.replace(/\W/g,'-')}" data-pl="${f}" maxlength="${n}" rows="2" placeholder="${p}">${esc(v)}</textarea>`;
@@ -102,11 +108,11 @@ function dutyView(o){
  <div class="pair" style="margin-top:12px"><input id="pl-newjob" maxlength="20" autocomplete="off" aria-label="새 할 일 이름" placeholder="예: 화장실, 거실"><button class="btn" data-pladd="jobs">추가</button></div></details>`}
 function cutView(o){
  const w=works(o),un=SLOT.some(([k])=>!o.slots[k].how&&o.slots[k].plan.trim()),sp=spans(o.cuts);
- return`<p class="soft">일정에 적은 내용으로 콘티를 짭니다. 아래 칸은 비워 두어도 됩니다.</p>`
+ return`<p class="soft">그날 기록을 복사해 Claude에게 보내면 콘티를 써 드립니다. 아래 칸은 비워 두어도 됩니다.</p>`
  +line('theme','오늘을 한 문장으로',o.theme,'예: 함께 웃고 함께 기도한 하루')+area('moment','기억에 남는 장면',o.moment,'예: 처음엔 숨던 아이가 먼저 손을 잡음',300)+line('voice','소감을 말할 사람',o.voice,'이름',30)+area('pray','기도제목',o.pray,'한 줄에 하나씩 적어 주세요',300)
  +`<div class="lab">영상 길이</div><div class="chips">${LEN.map(n=>`<button data-pllen="${n}" aria-pressed="${o.len===n}">${n}초</button>`).join('')}</div>`
- +(w.length?(un?'<p class="soft" style="margin-top:14px">진행 결과를 고르지 않은 때는 계획을 한 것으로 보고 짭니다.</p>':''):'<p class="soft" style="margin-top:14px">일정에 이날 한 일을 먼저 적어 주세요.</p>')
- +`<div class="acts"><button class="btn" data-pldo="make">${o.cuts.length?'콘티 다시 짜기':'콘티 짜기'}</button>${o.cuts.length?'<button class="btn line" data-pldo="sharecuts">콘티 보내기</button>':''}</div>`
+ +(w.length?(un?'<p class="soft" style="margin-top:14px">진행 결과를 아직 고르지 않은 때가 있습니다. 일정에서 먼저 골라 주세요.</p>':''):'<p class="soft" style="margin-top:14px">일정에 이날 한 일을 먼저 적어 주세요.</p>')
+ +`<div class="acts"><button class="btn" data-pldo="report">오늘 기록 복사하기</button></div><p class="soft">Claude 앱의 콘티 대화에 붙여 넣으세요.</p><h2>인터넷이 없을 때</h2><p class="soft">앱이 정해진 틀로 간단히 짭니다.</p><div class="acts"><button class="btn line" data-pldo="make">${o.cuts.length?'간단 콘티 다시 짜기':'간단 콘티 짜기'}</button>${o.cuts.length?'<button class="btn line" data-pldo="sharecuts">콘티 보내기</button>':''}</div>`
  +(o.cuts.length?`<ol class="pl-cuts">${o.cuts.map((c,i)=>`<li><div class="pl-cut"><b>${i+1}. ${esc(c.t)}</b><span>${sp[i]}</span></div>${area(`cut.${i}.see`,'화면',c.see)}${area(`cut.${i}.say`,'자막',c.say)}${area(`cut.${i}.hear`,'소리',c.hear)}</li>`).join('')}</ol>`:'')}
 function view(){
  const o=D0(),n=nth(cur);
@@ -114,6 +120,7 @@ function view(){
  <div class="pl-seg">${[['plan','일정'],['duty','당번'],['cut','콘티']].map(([i,t])=>`<button data-plpart="${i}" aria-pressed="${part===i}">${t}</button>`).join('')}</div>${{plan:planView,duty:dutyView,cut:cutView}[part](o)}`}
 
 const doing={
+ report(){const o=D0();if(!works(o).length)return toast('일정에 이날 한 일을 먼저 적어 주세요.');return send(reportText(o),true)},
  shareday:()=>send(dayText(D0())),sharecuts:()=>send(cutsText(D0())),
  async make(){const o=D0();if(!works(o).length)return toast('일정에 이날 한 일을 먼저 적어 주세요.');
   if(o.edited&&!await ask('직접 고친 콘티가 있습니다. 새로 짜면 고친 내용이 사라집니다.','다시 짜기'))return;
